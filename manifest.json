@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "GIF コマ送りプレーヤー",
+  "description": "画像を右クリックして、コマ送り・頭出し・スロー再生。ローカル GIF にも対応。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "permissions": ["contextMenus", "activeTab"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {"default_title": "GIF コマ送りプレーヤーを開く"},
+  "background": {"service_worker": "background.js"}
+}
