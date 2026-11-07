@@ -27,7 +27,8 @@ function reset() {
   byId('grant').hidden = true;
   canvas.hidden = true;
   byId('empty').hidden = false;
-  byId('name').textContent = '未選択';
+  byId('controls').hidden = true;
+  document.title = 'GIF コマ送りプレーヤー';
   byId('count').textContent = '— / — コマ';
   seek.max = seek.value = 1;
   byId('status').textContent = '読み込み中…';
@@ -66,6 +67,7 @@ async function requestFrame(index) {
         byId('prev').disabled = current === 0;
         byId('next').disabled = current === total - 1;
         canvas.hidden = false;
+        byId('controls').hidden = false;
         byId('empty').hidden = true;
       } finally { image.close(); }
     }
@@ -90,7 +92,7 @@ async function load(getBytes, name, fromWeb = false) {
     if (run !== generation) return;
     total = decoder.tracks.selectedTrack.frameCount;
     if (!total) throw Error('表示できるコマがありません。');
-    byId('name').textContent = name;
+    document.title = name + ' — GIF コマ送りプレーヤー';
     byId('status').textContent = total === 1 ? '静止 GIF（1 コマ）' : '';
     byId('controls').disabled = false;
     byId('play').disabled = seek.disabled = total === 1;
